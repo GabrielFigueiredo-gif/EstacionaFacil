@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Table(name = "veiculo")
 @Entity(name = "Veiculo")
@@ -19,13 +20,13 @@ public class Veiculo {
     private String marca;
     private String modelo;
     private String placa;
-    private LocalDate horarioEntrada;
-    private LocalDate horarioSaida;
+    private LocalDateTime horarioEntrada;
+    private LocalDateTime horarioSaida;
 
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "id_vaga")
     private Vaga vaga;
 
-    public Veiculo(Long id, String marca, String modelo, String placa, LocalDate horarioEntrada, LocalDate horarioSaida, Vaga vaga) {
+    public Veiculo(Long id, String marca, String modelo, String placa, LocalDateTime horarioEntrada, LocalDateTime horarioSaida, Vaga vaga) {
         this.id = id;
         this.marca = marca;
         this.modelo = modelo;
