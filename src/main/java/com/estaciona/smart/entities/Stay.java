@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Entity(name = "Stay")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "ticket")
 public class Stay {
