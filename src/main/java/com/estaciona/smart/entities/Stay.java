@@ -15,19 +15,19 @@ import java.time.LocalDateTime;
 public class Stay {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long ticket;
+   private Long ticket; // Identificador / ticket da permanência
 
-    private String observation;
+    private String observation; // Ex.: batida, acidente, etc.
     @Enumerated(EnumType.STRING)
     private StatusStay status;
 
-    private LocalDateTime dateStart;
-    private LocalDateTime dateEnd;
+    private LocalDateTime dateStart; // Data e horário de entrada.
+    private LocalDateTime dateEnd; // Data e horário de saída.
 
-    private BigDecimal kwhConsumed;
-    private BigDecimal costParking;
-    private BigDecimal costCharging;
-    private BigDecimal amountPaid;
+    private BigDecimal kwhConsumed; // Energia consumida (kWh) na vaga com carregador
+    private BigDecimal costParking; // Valor total do estacionamento
+    private BigDecimal costCharging; // Valor total da recarga elétrica
+    private BigDecimal amountPaid; // Valor total pago
 
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "id_vehicle")
     private Vehicle vehicle;

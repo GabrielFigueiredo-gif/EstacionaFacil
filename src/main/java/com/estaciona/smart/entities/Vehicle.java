@@ -20,8 +20,8 @@ public class Vehicle {
     @Enumerated(EnumType.STRING)
     private Type type;
 
-    private String make;
-    private String model;
+    private String make; // marca
+    private String model; // modelo
 
     public Vehicle(String licensePlate, Type type, String make, String model) {
         this.licensePlate = licensePlate;

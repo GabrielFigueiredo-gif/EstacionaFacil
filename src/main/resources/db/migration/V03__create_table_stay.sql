@@ -15,5 +15,6 @@ CREATE TABLE stay(
     id_vehicle bigint not null references vehicle(id),
     id_vacancy bigint not null references vacancy(id)
 );
+-- Garante no máximo uma permanência ATIVA por veículo e por vaga, mesmo em requisições simultâneas.
 CREATE UNIQUE INDEX ux_stay_active_vehicle ON stay (id_vehicle) WHERE status = 'ATIVA';
 CREATE UNIQUE INDEX ux_stay_active_vacancy ON stay (id_vacancy) WHERE status = 'ATIVA';

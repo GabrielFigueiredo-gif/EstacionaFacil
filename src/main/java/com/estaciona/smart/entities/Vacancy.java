@@ -15,13 +15,13 @@ public class Vacancy {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
+    private String name; // Identificação da vaga, ex.: "A-01"
     private boolean active;
 
     @Enumerated(EnumType.STRING)
-    private Type type;
+    private Type type; // MOTO, CONVENCIONAL ou ELETRICO (com carregador)
     @Enumerated(EnumType.STRING)
-    private StatusVacancy status;
+    private StatusVacancy status; // LIVRE, OCUPADO ou OBSTRUIDO
 
     public Vacancy(String name, Type type, StatusVacancy status) {
         this.name = name;

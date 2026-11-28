@@ -1,3 +1,3 @@
 package com.estaciona.smart.entities;
 
-public enum StatusVacancy {LIVRE,OCUPADO,OBSTRUIDO}
+public enum StatusVacancy {LIVRE, OCUPADO, OBSTRUIDO}
