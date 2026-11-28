@@ -36,7 +36,7 @@ public class Stay {
 
     public Stay(nome_DTO_de_cadastro datas) {
         this.observation = datas.observation();
-        this.status StatusStay.ATIVA;
+        this.status = StatusStay.ATIVA;
         this.dateStart = datas.dateStart();
         this.dateEnd = datas.dateEnd();
         this.kwhConsumed = datas.kwhConsumed();
@@ -47,11 +47,13 @@ public class Stay {
         this.vacancy = datas.vacancy();
     }
     public void updateInfos(nome_DTO_atualizar datas){
+        if (this.status == StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
         if (datas.observation() != null) this.observation = datas.observation();
         if (datas.dateStart() != null) this.dateStart = datas.dateStart();
 
     }
     public void finish(nome_DTO_saida_do_veiculo datas) {
+        if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
         if (datas.kwhConsumed() != null) this.kwhConsumed = datas.kwhConsumed();
         if (datas.costCharging() != null) this.costCharging = datas.costCharging();
 

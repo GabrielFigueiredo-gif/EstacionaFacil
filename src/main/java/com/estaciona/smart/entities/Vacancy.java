@@ -35,15 +35,18 @@ public class Vacancy {
 
     }
     public void deactivate(){
+        if (this.status == StatusVacancy.OCUPADO){
+            throw  new IllegalArgumentException("Vaga ocupada não pode ser deativado");
+        }
         if (!this.getActive()){
-            throw  new IllegalArgumentException("Vacancy deativado");
+            throw  new IllegalArgumentException("Vaga deativado");
         }
         this.active = false;
     }
 
     public void reactivate(){
         if (this.getActive()){
-            throw  new IllegalArgumentException("Vacancy ativado");
+            throw  new IllegalArgumentException("Vaga ativado");
         }
         this.active = true;
     }
