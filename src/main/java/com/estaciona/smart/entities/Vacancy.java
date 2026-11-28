@@ -31,6 +31,7 @@ public class Vacancy {
     }
     public void updateInfos(nome_DTO_atualiza_vaga datas){
         if (!this.getActive()) throw  new IllegalArgumentException("Vaga deativada não pode ser alterada");
+        if (this.status == StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga ocupada não pode ser alterada");
         if (datas.name() != null) this.name = datas.name();
         if (datas.type() != null) this.type = datas.type();
 

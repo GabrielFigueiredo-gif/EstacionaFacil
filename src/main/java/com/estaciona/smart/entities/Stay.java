@@ -34,25 +34,19 @@ public class Stay {
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "id_vacancy")
     private Vacancy vacancy;
 
-    public Stay(nome_DTO_de_cadastro datas) {
+    public Stay(nome_DTO_de_cadastro datas, Vacancy vacancy, Vehicle vehicle) {
         this.observation = datas.observation();
         this.status = StatusStay.ATIVA;
-        this.dateStart = datas.dateStart();
-        this.dateEnd = datas.dateEnd();
-        this.kwhConsumed = datas.kwhConsumed();
-        this.costParking = datas.costParking();
-        this.costCharging = datas.costCharging();
-        this.amountPaid = datas.amountPaid();
-        this.vehicle = datas.vehicle();
-        this.vacancy = datas.vacancy();
+        this.dateStart = LocalDateTime.now();
+        this.vehicle = vehicle;
+        this.vacancy = vacancy;
     }
-    public void updateInfos(nome_DTO_atualizar datas){
+    public void updateInfos(nome_DTO_atualizar datas, Vacancy){
         if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
         if (datas.observation() != null) this.observation = datas.observation();
-        if (datas.dateStart() != null) this.dateStart = datas.dateStart();
 
     }
-    public void finish(nome_DTO_saida_do_veiculo datas) {
+    public void finish(nome_DTO_saida_do_veiculo datas, Vacancy vacancy) {
         if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
         if (datas.kwhConsumed() != null) this.kwhConsumed = datas.kwhConsumed();
         if (datas.costCharging() != null) this.costCharging = datas.costCharging();
