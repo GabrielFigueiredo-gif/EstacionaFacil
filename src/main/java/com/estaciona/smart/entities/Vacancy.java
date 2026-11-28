@@ -69,4 +69,14 @@ public class Vacancy {
             throw new IllegalArgumentException("Vaga não está obstruída");
         this.status = StatusVacancy.LIVRE;
     }
+    public void occupy() {
+        if (!this.active) throw new IllegalArgumentException("Vaga inativa não pode ser ocupada");
+        if (this.status != StatusVacancy.LIVRE) throw new IllegalArgumentException("Vaga não está livre");
+        this.status = StatusVacancy.OCUPADO;
+    }
+
+    public void release() {
+        if (this.status != StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga não está ocupada");
+        this.status = StatusVacancy.LIVRE;
+    }
 }

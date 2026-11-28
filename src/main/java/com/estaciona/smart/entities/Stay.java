@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 @Entity(name = "Stay")
 @Getter
 @Setter
+@AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "ticket")
 public class Stay {
@@ -41,21 +42,21 @@ public class Stay {
         this.vehicle = vehicle;
         this.vacancy = vacancy;
     }
-    public void updateInfos(nome_DTO_atualizar datas, Vacancy){
+    public void updateInfos(nome_DTO_atualizar datas){
         if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
         if (datas.observation() != null) this.observation = datas.observation();
 
     }
-    public void finish(nome_DTO_saida_do_veiculo datas, Vacancy vacancy) {
-        if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
-        if (datas.kwhConsumed() != null) this.kwhConsumed = datas.kwhConsumed();
-        if (datas.costCharging() != null) this.costCharging = datas.costCharging();
-
-        this.dateEnd = datas.dateEnd();
+    public void finish(LocalDateTime dateEnd, BigDecimal kwhConsumed, BigDecimal costParking, BigDecimal costCharging, BigDecimal amountPaid, String observation) {
+        if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanência deve estar ativa");
+        this.dateEnd = dateEnd;
+        this.kwhConsumed = kwhConsumed;
+        this.costParking = costParking;
+        this.costCharging = costCharging;
+        this.amountPaid = amountPaid;
+        if (observation != null) this.observation = blankToNull(observation);
         this.status = StatusStay.FINALIZADA;
-        this.costParking = datas.costParking();
-        this.amountPaid = datas.amountPaid();
-
+        this.vacancy.release();
     }
     public void cancel(){
         if (this.status == StatusStay.CANCELADA) {
@@ -65,9 +66,12 @@ public class Stay {
             throw new IllegalArgumentException("Ticket já está Finalizado e não pode ser alterado");
         }
         this.status = StatusStay.CANCELADA;
+        this.vehicle.realease();
     }
     public boolean isCancelled(){
         return this.status == StatusStay.CANCELADA;
     }
-
+    private static String blankToNull(String text) {
+        return (text == null || text.isBlank()) ? null : text.strip();
+    }
 }
