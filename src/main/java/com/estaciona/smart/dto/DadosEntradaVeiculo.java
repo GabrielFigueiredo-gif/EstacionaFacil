@@ -1,6 +1,6 @@
 package com.estaciona.smart.dto;
 
-import com.estaciona.smart.entities.TipoVaga;
+import com.estaciona.smart.entities.Type;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -15,6 +15,6 @@ public record DadosEntradaVeiculo(
         String placa,
 
         @NotNull(message = "O tipo do veículo (MOTO, CARRO ou EV) é obrigatório")
-        TipoVaga tipo
+        Type tipo
 ) {
 }

@@ -1,14 +1,14 @@
 package com.estaciona.smart.repository;
 
-import com.estaciona.smart.entities.TipoVaga;
-import com.estaciona.smart.entities.Vaga;
+import com.estaciona.smart.entities.Type;
+import com.estaciona.smart.entities.Vacancy;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface VagaRepository extends JpaRepository<Vaga, Long> {
+public interface VagaRepository extends JpaRepository<Vacancy, Long> {
 
-    Optional<Vaga> findFirstByTipoAndStatus(TipoVaga tipo, String status);
-    List<Vaga> findByStatus(String status);
+    Optional<Vacancy> findFirstByTipoAndStatus(Type tipo, String status);
+    List<Vacancy> findByStatus(String status);
 }
