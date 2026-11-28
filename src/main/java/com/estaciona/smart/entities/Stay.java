@@ -35,9 +35,8 @@ public class Stay {
     private Vacancy vacancy;
 
     public Stay(nome_DTO_de_cadastro datas) {
-        this.ticket = datas.ticket();
         this.observation = datas.observation();
-        this.status = datas.dateEnd() != null ? StatusStay.FINALIZADA : StatusStay.ATIVA;
+        this.status StatusStay.ATIVA;
         this.dateStart = datas.dateStart();
         this.dateEnd = datas.dateEnd();
         this.kwhConsumed = datas.kwhConsumed();
@@ -47,17 +46,19 @@ public class Stay {
         this.vehicle = datas.vehicle();
         this.vacancy = datas.vacancy();
     }
-    public updateInfos(nome_DTO_atualizar datas){
+    public void updateInfos(nome_DTO_atualizar datas){
         if (datas.observation() != null) this.observation = datas.observation();
         if (datas.dateStart() != null) this.dateStart = datas.dateStart();
-        if (datas.dateEnd() != null) {
-            this.dateEnd = datas.dateEnd();
-            if (this.status == StatusStay.ATIVA) this.status = StatusStay.FINALIZADA;
-        }
+
+    }
+    public void finish(nome_DTO_saida_do_veiculo datas) {
         if (datas.kwhConsumed() != null) this.kwhConsumed = datas.kwhConsumed();
-        if (datas.costParking() != null) this.costParking = datas.costParking();
         if (datas.costCharging() != null) this.costCharging = datas.costCharging();
-        if (datas.amountPaid() != null) this.amountPaid = datas.amountPaid();
+
+        this.dateEnd = datas.dateEnd();
+        this.status = StatusStay.FINALIZADA;
+        this.costParking = datas.costParking();
+        this.amountPaid = datas.amountPaid();
 
     }
     public void cancel(){
@@ -69,4 +70,5 @@ public class Stay {
     public boolean isCancelled(){
         return this.status == StatusStay.CANCELADA;
     }
+
 }

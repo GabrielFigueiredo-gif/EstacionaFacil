@@ -24,12 +24,12 @@ public class Vehicle {
     private String model; // modelo
 
     public Vehicle(nome_DTO_cadastra_veiculo datas) {
-        this.licensePlate = ldatas.icensePlate();
+        this.licensePlate = datas.licensePlate();
         this.type = datas.type();
         this.make = datas.make();
         this.model = datas.model();
     }
-    public updateInfos(nome_DTO_atualizar_veiculo datas){
+    public void updateInfos(nome_DTO_atualizar_veiculo datas){
         if (datas.licensePlate() != null) this.licensePlate = datas.licensePlate();
         if (datas.type() != null) this.type = datas.type();
         if (datas.make() != null) this.make = datas.make();

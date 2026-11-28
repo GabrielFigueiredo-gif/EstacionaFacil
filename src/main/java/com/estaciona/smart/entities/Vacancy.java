@@ -25,11 +25,11 @@ public class Vacancy {
 
     public Vacancy(nome_DTO_cadastrar_vaga datas) {
         this.name = datas.name();
-        this.active = datas.true();
+        this.active = true;
         this.type = datas.type();
-        this.status = datas.status();
+        this.status = StatusVacancy.LIVRE;
     }
-    public updateInfos(nome_DTO_atualiza_vaga datas){
+    public void updateInfos(nome_DTO_atualiza_vaga datas){
         if (datas.name() != null) this.name = datas.name();
         if (datas.type() != null) this.type = datas.type();
 
@@ -39,12 +39,29 @@ public class Vacancy {
             throw  new IllegalArgumentException("Vacancy deativado");
         }
         this.active = false;
-    };
+    }
 
     public void reactivate(){
         if (this.getActive()){
             throw  new IllegalArgumentException("Vacancy ativado");
         }
         this.active = true;
-    };
+    }
+    public void obstruct() {
+        if (!this.active)
+            throw new IllegalArgumentException("Vaga inativa não pode ser obstruída");
+        if (this.status == StatusVacancy.OCUPADO)
+            throw new IllegalArgumentException("Vaga ocupada não pode ser obstruída");
+        if (this.status == StatusVacancy.OBSTRUIDO)
+            throw new IllegalArgumentException("Vaga já está obstruída");
+        this.status = StatusVacancy.OBSTRUIDO;
+    }
+
+    public void unobstruct() {
+        if (!this.active)
+            throw new IllegalArgumentException("Vaga inativa não pode ser alterada");
+        if (this.status != StatusVacancy.OBSTRUIDO)
+            throw new IllegalArgumentException("Vaga não está obstruída");
+        this.status = StatusVacancy.LIVRE;
+    }
 }
