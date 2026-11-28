@@ -47,7 +47,7 @@ public class Stay {
         this.vacancy = datas.vacancy();
     }
     public void updateInfos(nome_DTO_atualizar datas){
-        if (this.status == StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
+        if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
         if (datas.observation() != null) this.observation = datas.observation();
         if (datas.dateStart() != null) this.dateStart = datas.dateStart();
 
@@ -66,6 +66,9 @@ public class Stay {
     public void cancel(){
         if (this.status == StatusStay.CANCELADA) {
             throw new IllegalArgumentException("Ticket já está cancelado");
+        }
+        if (this.status == StatusStay.FINALIZADA) {
+            throw new IllegalArgumentException("Ticket já está Finalizado e não pode ser alterado");
         }
         this.status = StatusStay.CANCELADA;
     }
