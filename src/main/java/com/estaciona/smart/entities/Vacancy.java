@@ -16,17 +16,35 @@ public class Vacancy {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name; // Identificação da vaga, ex.: "A-01"
-    private boolean active;
+    private Boolean active;
 
     @Enumerated(EnumType.STRING)
     private Type type; // MOTO, CONVENCIONAL ou ELETRICO (com carregador)
     @Enumerated(EnumType.STRING)
     private StatusVacancy status; // LIVRE, OCUPADO ou OBSTRUIDO
 
-    public Vacancy(String name, Type type, StatusVacancy status) {
-        this.name = name;
-        this.active = true;
-        this.type = type;
-        this.status = status;
+    public Vacancy(nome_DTO_cadastrar_vaga datas) {
+        this.name = datas.name();
+        this.active = datas.true();
+        this.type = datas.type();
+        this.status = datas.status();
     }
+    public updateInfos(nome_DTO_atualiza_vaga datas){
+        if (datas.name() != null) this.name = datas.name();
+        if (datas.type() != null) this.type = datas.type();
+
+    }
+    public void deactivate(){
+        if (!this.getActive()){
+            throw  new IllegalArgumentException("Vacancy deativado");
+        }
+        this.active = false;
+    };
+
+    public void reactivate(){
+        if (this.getActive()){
+            throw  new IllegalArgumentException("Vacancy ativado");
+        }
+        this.active = true;
+    };
 }

@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class Stay {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-   private Long ticket; // Identificador / ticket da permanência
+    private Long ticket; // Identificador / ticket da permanência
 
     private String observation; // Ex.: batida, acidente, etc.
     @Enumerated(EnumType.STRING)
@@ -26,25 +26,47 @@ public class Stay {
 
     private BigDecimal kwhConsumed; // Energia consumida (kWh) na vaga com carregador
     private BigDecimal costParking; // Valor total do estacionamento
-    private BigDecimal costCharging; // Valor total da recarga elétrica
-    private BigDecimal amountPaid; // Valor total pago
+    private BigDecimal costCharging; // Valor total da recarga elétrica (kwhConsumed x preço energia (kWh) )
+    private BigDecimal amountPaid; // Valor total pago (costParking + costCharging)
 
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "id_vehicle")
     private Vehicle vehicle;
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "id_vacancy")
     private Vacancy vacancy;
 
-    public Stay(Long ticket, String observation, StatusStay status, LocalDateTime dateStart, LocalDateTime dateEnd, BigDecimal kwhConsumed, BigDecimal costParking, BigDecimal costCharging, BigDecimal amountPaid, Vehicle vehicle, Vacancy vacancy) {
-        this.ticket = ticket;
-        this.observation = observation;
-        this.status = status;
-        this.dateStart = dateStart;
-        this.dateEnd = dateEnd;
-        this.kwhConsumed = kwhConsumed;
-        this.costParking = costParking;
-        this.costCharging = costCharging;
-        this.amountPaid = amountPaid;
-        this.vehicle = vehicle;
-        this.vacancy = vacancy;
+    public Stay(nome_DTO_de_cadastro datas) {
+        this.ticket = datas.ticket();
+        this.observation = datas.observation();
+        this.status = datas.dateEnd() != null ? StatusStay.FINALIZADA : StatusStay.ATIVA;
+        this.dateStart = datas.dateStart();
+        this.dateEnd = datas.dateEnd();
+        this.kwhConsumed = datas.kwhConsumed();
+        this.costParking = datas.costParking();
+        this.costCharging = datas.costCharging();
+        this.amountPaid = datas.amountPaid();
+        this.vehicle = datas.vehicle();
+        this.vacancy = datas.vacancy();
+    }
+    public updateInfos(nome_DTO_atualizar datas){
+        if (datas.observation() != null) this.observation = datas.observation();
+        if (datas.dateStart() != null) this.dateStart = datas.dateStart();
+        if (datas.dateEnd() != null) {
+            this.dateEnd = datas.dateEnd();
+            if (this.status == StatusStay.ATIVA) this.status = StatusStay.FINALIZADA;
+        }
+        if (datas.kwhConsumed() != null) this.kwhConsumed = datas.kwhConsumed();
+        if (datas.costParking() != null) this.costParking = datas.costParking();
+        if (datas.costCharging() != null) this.costCharging = datas.costCharging();
+        if (datas.amountPaid() != null) this.amountPaid = datas.amountPaid();
+
+    }
+    public void cancel(){
+        if (this.status == StatusStay.CANCELADA) {
+            throw new IllegalArgumentException("Ticket já está cancelado");
+        }
+        this.status = StatusStay.CANCELADA;
+    }
+    public boolean isCancelled(){
+        return this.status == StatusStay.CANCELADA;
     }
 }
