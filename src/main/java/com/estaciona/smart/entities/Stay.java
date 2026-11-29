@@ -66,12 +66,12 @@ public class Stay {
             throw new IllegalArgumentException("Ticket já está Finalizado e não pode ser alterado");
         }
         this.status = StatusStay.CANCELADA;
-        this.vehicle.realease();
+//        this.vehicle.realease();
     }
     public boolean isCancelled(){
         return this.status == StatusStay.CANCELADA;
     }
-    private static String blankToNull(String text) {
-        return (text == null || text.isBlank()) ? null : text.strip();
-    }
+//    private static String blankToNull(String text) {
+//        return (text == null || text.isBlank()) ? null : text.strip();
+//    }
 }

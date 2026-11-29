@@ -30,7 +30,7 @@ public class Vacancy {
         this.status = StatusVacancy.LIVRE;
     }
     public void updateInfos(nome_DTO_atualiza_vaga datas){
-        if (!this.getActive()) throw  new IllegalArgumentException("Vaga deativada não pode ser alterada");
+        if (!this.getActive()) throw new IllegalArgumentException("Vaga deativada não pode ser alterada");
         if (this.status == StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga ocupada não pode ser alterada");
         if (datas.name() != null) this.name = datas.name();
         if (datas.type() != null) this.type = datas.type();
@@ -38,17 +38,17 @@ public class Vacancy {
     }
     public void deactivate(){
         if (this.status == StatusVacancy.OCUPADO){
-            throw  new IllegalArgumentException("Vaga ocupada não pode ser deativado");
+            throw new IllegalArgumentException("Vaga ocupada não pode ser deativado");
         }
         if (!this.getActive()){
-            throw  new IllegalArgumentException("Vaga deativado");
+            throw new IllegalArgumentException("Vaga deativado");
         }
         this.active = false;
     }
 
     public void reactivate(){
         if (this.getActive()){
-            throw  new IllegalArgumentException("Vaga ativado");
+            throw new IllegalArgumentException("Vaga ativado");
         }
         this.active = true;
     }
