@@ -1,5 +1,7 @@
 package com.estaciona.smart.entities;
 
+import com.estaciona.smart.dto.nome_DTO_atualiza_vaga;
+import com.estaciona.smart.dto.nome_DTO_cadastrar_vaga;
 import jakarta.persistence.*;
 import lombok.*;
 
