@@ -26,7 +26,7 @@ import java.util.List;
 @RestControllerAdvice
 public class ErrorHandling {
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ApiError> handleBusinessRulo(IllegalArgumentException e) {
+    public ResponseEntity<ApiError> handleBusinessRule(IllegalArgumentException e) {
         return error(HttpStatus.BAD_REQUEST, "REGRA_DE_NEGOCIO", e.getMessage());
     }
     @ExceptionHandler(EntityNotFoundException.class)
@@ -34,11 +34,11 @@ public class ErrorHandling {
         return error(HttpStatus.NOT_FOUND, "NAO_ENCONTRADO",e.getMessage());
     }
     @ExceptionHandler(ConflictException.class)
-    public ResponseEntity<ApiError> HandleConflict(ConflictException e) {
-        return error(HttpStatus.CONFLICT,"CONFLICT", e.getMessage());
+    public ResponseEntity<ApiError> handleConflict(ConflictException e) {
+        return error(HttpStatus.CONFLICT,"CONFLITO", e.getMessage());
     }
-    @ExceptionHandler(PropertyReferenceException.class)
-    public ResponseEntity<ApiError> handleIntergrity(DataIntegrityViolationException e){
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiError> handleIntegrity(DataIntegrityViolationException e){
         log.warn("Violação de integridade", e);
         return error(HttpStatus.CONFLICT,"CONFLITO", "A operação conflita com dados já existentes");
     }
@@ -70,7 +70,7 @@ public class ErrorHandling {
         return error(HttpStatus.BAD_REQUEST, "JSON_INVALIDO", brokenJson ? "JSON malformado. Verifique vírgulas, chaves e aspas." : "Corpo da requisição ausente ou ilegível.");
     }
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<ApiError> Handle400(MethodArgumentTypeMismatchException e){
+    public ResponseEntity<ApiError> handle400(MethodArgumentTypeMismatchException e){
         return error(HttpStatus.BAD_REQUEST, "PARAMETRO_INVALIDO", "Valor '" + e.getValue() + "' inválido para '" + e.getName() + "'.");
     }
     @ExceptionHandler(PropertyReferenceException.class)
@@ -90,7 +90,7 @@ public class ErrorHandling {
         return error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "TIPO_MIDIA_NAO_SUPORTADO", "Content-Type não suportado. Use application/json.");
     }
     @ExceptionHandler(NoResourceFoundException.class)
-    public ResponseEntity<ApiError> handleRouleNotFound(NoResourceFoundException e){
+    public ResponseEntity<ApiError> handleRuleNotFound(NoResourceFoundException e){
         return error(HttpStatus.NOT_FOUND, "ROTA_NAO_ENCONTRADA", "Rota não encontrada.");
     }
     @ExceptionHandler(Exception.class)

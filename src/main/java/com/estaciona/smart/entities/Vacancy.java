@@ -1,7 +1,8 @@
 package com.estaciona.smart.entities;
 
-import com.estaciona.smart.dto.nome_DTO_atualiza_vaga;
-import com.estaciona.smart.dto.nome_DTO_cadastrar_vaga;
+//import com.estaciona.smart.dto.nome_DTO_atualiza_vaga;
+import com.estaciona.smart.dto.VacancyCreateRequest;
+import com.estaciona.smart.dto.VacancyUpdateRequest;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,13 +26,13 @@ public class Vacancy {
     @Enumerated(EnumType.STRING)
     private StatusVacancy status; // LIVRE, OCUPADO ou OBSTRUIDO
 
-    public Vacancy(nome_DTO_cadastrar_vaga datas) {
+    public Vacancy(VacancyCreateRequest datas) {
         this.name = datas.name();
         this.active = true;
         this.type = datas.type();
         this.status = StatusVacancy.LIVRE;
     }
-    public void updateInfos(nome_DTO_atualiza_vaga datas){
+    public void updateInfos(VacancyUpdateRequest datas){
         if (!this.getActive()) throw new IllegalArgumentException("Vaga deativada não pode ser alterada");
         if (this.status == StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga ocupada não pode ser alterada");
         if (datas.name() != null) this.name = datas.name();

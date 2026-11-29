@@ -25,14 +25,12 @@ public class Vehicle {
     private String make; // marca
     private String model; // modelo
 
-    private boolean active = true;
 
     public Vehicle(nome_DTO_cadastra_veiculo datas) {
         this.licensePlate = datas.licensePlate();
         this.type = datas.type();
         this.make = datas.make();
         this.model = datas.model();
-        this.active = true;
     }
     public void updateInfos(nome_DTO_atualizar_veiculo datas){
         if (datas.licensePlate() != null) this.licensePlate = datas.licensePlate();

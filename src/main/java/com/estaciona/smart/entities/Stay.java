@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Entity(name = "Stay")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "ticket")
 public class Stay {
@@ -43,8 +42,8 @@ public class Stay {
         this.vacancy = vacancy;
     }
     public void updateInfos(nome_DTO_atualizar datas){
-        if (this.status != StatusStay.ATIVA) throw new IllegalArgumentException("Permanencia deve está ativa");
-        if (datas.observation() != null) this.observation = datas.observation();
+        if (isCancelled()) throw new IllegalArgumentException("Permanência cancelada não pode ser alterada");
+        if (datas.observation() != null) this.observation = blankToNull(datas.observation());
 
     }
     public void finish(LocalDateTime dateEnd, BigDecimal kwhConsumed, BigDecimal costParking, BigDecimal costCharging, BigDecimal amountPaid, String observation) {
@@ -60,18 +59,18 @@ public class Stay {
     }
     public void cancel(){
         if (this.status == StatusStay.CANCELADA) {
-            throw new IllegalArgumentException("Ticket já está cancelado");
+            throw new IllegalArgumentException("Permanência  já está cancelado");
         }
         if (this.status == StatusStay.FINALIZADA) {
-            throw new IllegalArgumentException("Ticket já está Finalizado e não pode ser alterado");
+            throw new IllegalArgumentException("Permanência  já está Finalizado e não pode ser alterado");
         }
         this.status = StatusStay.CANCELADA;
-//        this.vehicle.realease();
+        this.vacancy.release();
     }
     public boolean isCancelled(){
         return this.status == StatusStay.CANCELADA;
     }
-//    private static String blankToNull(String text) {
-//        return (text == null || text.isBlank()) ? null : text.strip();
-//    }
+    private static String blankToNull(String text) {
+        return (text == null || text.isBlank()) ? null : text.strip();
+    }
 }

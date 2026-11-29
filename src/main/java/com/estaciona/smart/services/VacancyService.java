@@ -1,0 +1,53 @@
+package com.estaciona.smart.services;
+
+import com.estaciona.smart.dto.VacancyCreateRequest;
+import com.estaciona.smart.dto.VacancyResponse;
+import com.estaciona.smart.dto.VacancyUpdateRequest;
+import com.estaciona.smart.entities.Vacancy;
+import com.estaciona.smart.infra.ConflictException;
+import com.estaciona.smart.repository.VacancyRepository;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.transaction.annotation.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class VacancyService {
+    private final VacancyRepository repository;
+
+    @Transactional
+    public VacancyResponse create(VacancyCreateRequest request) {
+        if (repository.existsByName(request.name())){
+            throw new ConflictException("Já existe uma vaga com este nome");
+        }
+        Vacancy vacancy = repository.save(new Vacancy(request));
+        return new VacancyResponse(vacancy);
+    }
+    @Transactional(readOnly = true)
+    public VacancyResponse findById(Long id){
+        return new VacancyResponse(getOrThrow(id));
+    }
+    @Transactional(readOnly = true)
+    public Page<VacancyResponse> list(Pageable pageable){
+        return repository.findAllByActiveTrue(pageable).map(VacancyResponse::new);
+    }
+    @Transactional
+    public VacancyResponse update(Long id, VacancyUpdateRequest request) {
+        Vacancy vacancy = getOrThrow(id);
+        if(!vacancy.getName().equals(request.name()) && repository.existsByName(request.name())){
+            throw new ConflictException("Já existe uma vaga com este nome");
+        }
+        vacancy.updateInfos(request);
+        return new VacancyResponse(vacancy);
+    }
+    @Transactional
+    public void deactivate(Long id) {
+        getOrThrow(id).deactivate();
+    }
+    private Vacancy getOrThrow(Long id){
+        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Vaga não encontrada"));
+    }
+}
