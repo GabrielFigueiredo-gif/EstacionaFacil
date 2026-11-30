@@ -23,7 +23,7 @@ public class VacancyController {
     @PostMapping
     public ResponseEntity<VacancyResponse> create(@RequestBody @Valid VacancyCreateRequest request, UriComponentsBuilder uriBuilder){
         VacancyResponse response = service.create(request);
-        var uri = uriBuilder.path("vagas/{id}").buildAndExpand(response.id()).toUri();
+        var uri = uriBuilder.path("/vagas/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(uri).body(response);
     }
     @GetMapping("/{id}")
@@ -33,7 +33,7 @@ public class VacancyController {
     @GetMapping
     public ResponseEntity<Page<VacancyResponse>> list(
             @RequestParam(required = false) StatusVacancy status,
-            @RequestParam(name = "ativo", defaultValue = "true") Boolean active,
+            @RequestParam(name = "ativo", defaultValue = "true") boolean active,
             @PageableDefault(size = 10, sort = "name") Pageable pageable) {
         return ResponseEntity.ok(service.list(status, active, pageable));
     }
@@ -51,12 +51,12 @@ public class VacancyController {
         service.reactivate(id);
         return ResponseEntity.noContent().build();
     }
-    @PatchMapping("{id}/obstruir")
+    @PatchMapping("/{id}/obstruir")
     public ResponseEntity<Void> obstruct(@PathVariable Long id){
         service.obstruct(id);
         return ResponseEntity.noContent().build();
     }
-    @PatchMapping("{id}/desobstruir")
+    @PatchMapping("/{id}/desobstruir")
     public ResponseEntity<Void> unobstruct(@PathVariable Long id){
         service.unobstruct(id);
         return ResponseEntity.noContent().build();

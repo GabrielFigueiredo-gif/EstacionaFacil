@@ -50,7 +50,7 @@ public class Vacancy {
 
     public void reactivate(){
         if (this.getActive()){
-            throw new IllegalArgumentException("Vaga ativado");
+            throw new IllegalArgumentException("Vaga já está ativa");
         }
         this.active = true;
     }

@@ -32,7 +32,7 @@ public class VacancyService {
         return new VacancyResponse(getOrThrow(id));
     }
     @Transactional(readOnly = true)
-    public Page<VacancyResponse> list(StatusVacancy status, Boolean active, Pageable pageable){
+    public Page<VacancyResponse> list(StatusVacancy status, boolean active, Pageable pageable){
         Page<Vacancy> page = (status == null)
                 ? repository.findAllByActive(active, pageable)
                 : repository.findAllByActiveAndStatus(active, status, pageable);
