@@ -1,15 +1,22 @@
-//package com.estaciona.smart.repository;
+package com.estaciona.smart.repository;
 
-//import com.estaciona.smart.entities.StatusStay;
-//import org.springframework.data.jpa.repository.JpaRepository;
+import com.estaciona.smart.entities.StatusStay;
+import com.estaciona.smart.entities.Stay;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-//import java.util.List;
+import java.util.Optional;
 
-//public interface StayRepository extends JpaRepository<Stay, Long> {
+public interface StayRepository extends JpaRepository<Stay, Long> {
 
-    //List<Stay> findByStatus(StatusStay status);
+    boolean existsByVehicleLicensePlateIgnoreCaseAndStatus(String licensePlate, StatusStay status);
 
-    //List<Stay> findByVehiclePlateIgnoreCase(String plate);
+    Optional<Stay> findByVehicleLicensePlateIgnoreCaseAndStatus(String licensePlate, StatusStay status);
 
-    //boolean existsByVehiclePlateIgnoreCaseAndStatus(String plate, StatusStay status);
-//}
+    Page<Stay> findAllByStatus(StatusStay status, Pageable pageable);
+
+    Page<Stay> findAllByVehicleLicensePlateIgnoreCase(String licensePlate, Pageable pageable);
+
+    Page<Stay> findAllByVehicleLicensePlateIgnoreCaseAndStatus(String licensePlate, StatusStay status, Pageable pageable);
+}
