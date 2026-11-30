@@ -3,6 +3,7 @@ package com.estaciona.smart.services;
 import com.estaciona.smart.dto.VacancyCreateRequest;
 import com.estaciona.smart.dto.VacancyResponse;
 import com.estaciona.smart.dto.VacancyUpdateRequest;
+import com.estaciona.smart.entities.StatusVacancy;
 import com.estaciona.smart.entities.Vacancy;
 import com.estaciona.smart.infra.ConflictException;
 import com.estaciona.smart.repository.VacancyRepository;
@@ -31,8 +32,11 @@ public class VacancyService {
         return new VacancyResponse(getOrThrow(id));
     }
     @Transactional(readOnly = true)
-    public Page<VacancyResponse> list(Pageable pageable){
-        return repository.findAllByActiveTrue(pageable).map(VacancyResponse::new);
+    public Page<VacancyResponse> list(StatusVacancy status, Boolean active, Pageable pageable){
+        Page<Vacancy> page = (status == null)
+                ? repository.findAllByActive(active, pageable)
+                : repository.findAllByActiveAndStatus(active, status, pageable);
+        return page.map(VacancyResponse::new);
     }
     @Transactional
     public VacancyResponse update(Long id, VacancyUpdateRequest request) {
@@ -49,5 +53,17 @@ public class VacancyService {
     }
     private Vacancy getOrThrow(Long id){
         return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Vaga não encontrada"));
+    }
+    @Transactional
+    public void reactivate(Long id) {
+        getOrThrow(id).reactivate();
+    }
+    @Transactional
+    public void obstruct(Long id) {
+        getOrThrow(id).obstruct();
+    }
+    @Transactional
+    public void unobstruct(Long id) {
+        getOrThrow(id).unobstruct();
     }
 }

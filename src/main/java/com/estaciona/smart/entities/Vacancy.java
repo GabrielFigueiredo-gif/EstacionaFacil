@@ -1,6 +1,5 @@
 package com.estaciona.smart.entities;
 
-//import com.estaciona.smart.dto.nome_DTO_atualiza_vaga;
 import com.estaciona.smart.dto.VacancyCreateRequest;
 import com.estaciona.smart.dto.VacancyUpdateRequest;
 import jakarta.persistence.*;
