@@ -4,10 +4,12 @@ import com.estaciona.smart.entities.StatusVacancy;
 import com.estaciona.smart.entities.Type;
 import com.estaciona.smart.entities.Vacancy;
 import jakarta.persistence.LockModeType;
+import jakarta.persistence.QueryHint;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.QueryHints;
 
 import java.util.Optional;
 
@@ -21,5 +23,7 @@ public interface VacancyRepository extends JpaRepository<Vacancy, Long> {
 
     // Lock: duas entradas simultâneas não pegam a mesma vaga
     @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "-2"))
     Optional<Vacancy> findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy status, Type type);
+
 }

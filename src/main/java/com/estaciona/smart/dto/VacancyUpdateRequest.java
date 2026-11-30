@@ -3,12 +3,15 @@ package com.estaciona.smart.dto;
 import com.estaciona.smart.entities.Type;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public record VacancyUpdateRequest(
         @NotBlank(message = "O número da vaga é obrigatório")
+        @Size(max = 10)
         String name,
 
         @NotNull(message = "O tipo da vaga é obrigatório")
+        @Size(max = 20)
         Type type
 ) {
 }

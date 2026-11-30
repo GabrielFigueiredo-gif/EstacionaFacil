@@ -4,6 +4,7 @@ import com.estaciona.smart.dto.VacancyCreateRequest;
 import com.estaciona.smart.dto.VacancyResponse;
 import com.estaciona.smart.dto.VacancyUpdateRequest;
 import com.estaciona.smart.entities.StatusVacancy;
+import com.estaciona.smart.entities.Type;
 import com.estaciona.smart.entities.Vacancy;
 import com.estaciona.smart.infra.ConflictException;
 import com.estaciona.smart.repository.VacancyRepository;
@@ -13,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -65,5 +68,15 @@ public class VacancyService {
     @Transactional
     public void unobstruct(Long id) {
         getOrThrow(id).unobstruct();
+    }
+    @Transactional
+    public Vacancy reservefor(Type vehicleType) {
+        Optional<Vacancy> found = repository.findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy.LIVRE, vehicleType);
+        if (found.isEmpty() && vehicleType == Type.ELETRICO) {
+            found = repository.findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy.LIVRE, Type.CONVENCIONAL);
+        }
+        Vacancy vacancy = found.orElseThrow(() -> new ConflictException("Não há vaga livre para este tipo de veículo"));
+        vacancy.occupy();
+        return vacancy;
     }
 }
