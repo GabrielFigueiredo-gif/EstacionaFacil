@@ -1,5 +1,7 @@
 package com.estaciona.smart.entities;
 
+import com.estaciona.smart.dto.VehicleCreateRequest;
+import com.estaciona.smart.dto.VehicleUpdateRequest;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,14 +36,14 @@ public class Stay {
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "id_vacancy")
     private Vacancy vacancy;
 
-    public Stay(nome_DTO_de_cadastro datas, Vacancy vacancy, Vehicle vehicle) {
+    public Stay(VehicleCreateRequest datas, Vacancy vacancy, Vehicle vehicle) {
         this.observation = datas.observation();
         this.status = StatusStay.ATIVA;
         this.dateStart = LocalDateTime.now();
         this.vehicle = vehicle;
         this.vacancy = vacancy;
     }
-    public void updateInfos(nome_DTO_atualizar datas){
+    public void updateInfos(VehicleUpdateRequest datas){
         if (isCancelled()) throw new IllegalArgumentException("Permanência cancelada não pode ser alterada");
         if (datas.observation() != null) this.observation = blankToNull(datas.observation());
 
