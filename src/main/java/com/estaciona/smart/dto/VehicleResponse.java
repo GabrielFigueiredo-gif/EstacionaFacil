@@ -3,24 +3,22 @@ package com.estaciona.smart.dto;
 import com.estaciona.smart.entities.Type;
 import com.estaciona.smart.entities.Vehicle;
 
-public record DadosDetalhamentoVehicle(
+public record VehicleResponse(
         Long id,
-        String placa,
-        String marca,
-        String modelo,
-        Type tipo,
-        boolean ativo
+        String licensePlate,
+        String make,
+        String model,
+        Type type
 ) {
 
-    public DadosDetalhamentoVehicle(Vehicle vehicle) {
+    public VehicleResponse(Vehicle vehicle) {
 
         this(
                 vehicle.getId(),
                 vehicle.getLicensePlate(),
                 vehicle.getMake(),
                 vehicle.getModel(),
-                vehicle.getType(),
-                vehicle.isActive()
+                vehicle.getType()
         );
     }
 }

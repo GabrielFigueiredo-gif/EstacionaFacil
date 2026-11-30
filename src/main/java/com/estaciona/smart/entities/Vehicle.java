@@ -1,7 +1,7 @@
 package com.estaciona.smart.entities;
 
-import com.estaciona.smart.dto.nome_DTO_atualizar_veiculo;
-import com.estaciona.smart.dto.nome_DTO_cadastra_veiculo;
+import com.estaciona.smart.dto.VehicleUpdateRequest;
+import com.estaciona.smart.dto.VehicleCreateRequest;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -26,14 +26,13 @@ public class Vehicle {
     private String model; // modelo
 
 
-    public Vehicle(nome_DTO_cadastra_veiculo datas) {
+    public Vehicle(VehicleCreateRequest datas) {
         this.licensePlate = datas.licensePlate();
         this.type = datas.type();
         this.make = datas.make();
         this.model = datas.model();
     }
-    public void updateInfos(nome_DTO_atualizar_veiculo datas){
-        if (datas.licensePlate() != null) this.licensePlate = datas.licensePlate();
+    public void updateInfos(VehicleUpdateRequest datas){
         if (datas.type() != null) this.type = datas.type();
         if (datas.make() != null) this.make = datas.make();
         if (datas.model() != null) this.model = datas.model();

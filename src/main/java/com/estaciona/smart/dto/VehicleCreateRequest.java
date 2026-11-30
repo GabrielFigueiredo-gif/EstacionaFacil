@@ -4,19 +4,19 @@ import com.estaciona.smart.entities.Type;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record nome_DTO_cadastra_veiculo(
+public record VehicleCreateRequest(
 
         @NotBlank(message = "A placa é obrigatória")
-        String placa,
+        String licensePlate,
 
         @NotBlank(message = "A marca é obrigatória")
-        String marca,
+        String make,
 
         @NotBlank(message = "O modelo é obrigatório")
-        String modelo,
+        String model,
 
         @NotNull(message = "O tipo do veículo (MOTO, CONVENCIONAL ou ELETRICO) é obrigatório")
-        Type tipo
+        Type type
 ) {
 
 }
