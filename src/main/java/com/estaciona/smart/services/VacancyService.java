@@ -52,22 +52,19 @@ public class VacancyService {
     }
     @Transactional
     public void deactivate(Long id) {
-        getOrThrow(id).deactivate();
-    }
-    private Vacancy getOrThrow(Long id){
-        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Vaga não encontrada"));
+        getOrThrowForUpdate(id).deactivate();
     }
     @Transactional
     public void reactivate(Long id) {
-        getOrThrow(id).reactivate();
+        getOrThrowForUpdate(id).reactivate();
     }
     @Transactional
     public void obstruct(Long id) {
-        getOrThrow(id).obstruct();
+        getOrThrowForUpdate(id).obstruct();
     }
     @Transactional
     public void unobstruct(Long id) {
-        getOrThrow(id).unobstruct();
+        getOrThrowForUpdate(id).unobstruct();
     }
     @Transactional
     public Vacancy reserveFor(Type vehicleType) {
@@ -77,5 +74,11 @@ public class VacancyService {
         }
         Vacancy vacancy = found.orElseThrow(() -> new ConflictException("Não há vaga livre para este tipo de veículo"));
         return vacancy;
+    }
+    private Vacancy getOrThrow(Long id){
+        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Vaga não encontrada"));
+    }
+    private Vacancy getOrThrowForUpdate(Long id){
+        return repository.findByIdForUpdate(id).orElseThrow(() -> new EntityNotFoundException("Vaga não encontrada"));
     }
 }

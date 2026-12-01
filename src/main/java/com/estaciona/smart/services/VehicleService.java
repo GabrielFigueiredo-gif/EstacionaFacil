@@ -55,13 +55,7 @@ public class VehicleService {
         return new VehicleResponse(vehicle);
     }
 
-    @Transactional
-    public void delete(Long id) {
-        Vehicle vehicle = getOrThrow(id);
-        repository.delete(vehicle);
-    }
-
-    private Vehicle getOrThrow(Long id) {
+     private Vehicle getOrThrow(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Veículo não encontrado"));
     }

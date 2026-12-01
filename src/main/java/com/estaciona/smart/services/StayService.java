@@ -19,7 +19,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class StayService {
-
+    private final VacancyService vacancyService;
     private final StayRepository stayRepository;
     private final VehicleRepository vehicleRepository;
     private final VacancyRepository vacancyRepository;
@@ -36,7 +36,7 @@ public class StayService {
         Vehicle vehicle = vehicleRepository.findByLicensePlateIgnoreCase(plate)
                 .orElseGet(() -> createVehicle(plate, request));
 
-        Vacancy vacancy = reserveVacancy(vehicle.getType());
+        Vacancy vacancy = vacancyService.reserveFor(vehicle.getType());
 
         Stay stay = stayRepository.save(new Stay(vehicle, vacancy, request.observation()));
         return new StayResponse(stay);
@@ -99,21 +99,6 @@ public class StayService {
             page = stayRepository.findAllByStatus(StatusStay.ATIVA, pageable);               // padrão: só as ativas
         }
         return page.map(StayResponse::new);
-    }
-
-    // Elétrico prefere vaga ELETRICO e, se não houver, usa CONVENCIONAL.
-    // Os demais só usam vaga do próprio tipo.
-    private Vacancy reserveVacancy(Type vehicleType) {
-        List<Type> options = (vehicleType == Type.ELETRICO)
-                ? List.of(Type.ELETRICO, Type.CONVENCIONAL)
-                : List.of(vehicleType);
-
-        for (Type type : options) {
-            var found = vacancyRepository
-                    .findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy.LIVRE, type);
-            if (found.isPresent()) return found.get();
-        }
-        throw new ConflictException("Não há vaga disponível para este tipo de veículo");
     }
 
     private Vehicle createVehicle(String plate, StayEntryRequest request) {
