@@ -14,18 +14,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CalculadoraDeValorTest {
 
-    // tolerância 15 min, moto 3,00/h, carro 5,00/h, elétrico 5,00/h, 1 h grátis na elétrica, 2,00/kWh
+    // tolerância 15 min, moto 3,00/h, convencional  5,00/h, elétrico 5,00/h, 1 h grátis na elétrica, 2,00/kWh
     private final CalculadoraDeValor calculadora = new CalculadoraDeValor(
-            new ParkingProperties(
-                    Duration.ofMinutes(15),
-                    1,
-                    new BigDecimal("2.00"),
-                    Map.of(Type.MOTO, new BigDecimal("3.00"),
-                            Type.CONVENCIONAL, new BigDecimal("5.00"),
-                            Type.ELETRICO, new BigDecimal("5.00")
-                    )
+        new ParkingProperties(
+            Duration.ofMinutes(15),
+            1,
+            new BigDecimal("2.00"),
+            Map.of(Type.MOTO, new BigDecimal("3.00"),
+                Type.CONVENCIONAL, new BigDecimal("5.00"),
+                Type.ELETRICO, new BigDecimal("5.00")
             )
-            );
+        )
+    );
 
     private final LocalDateTime inicio = LocalDateTime.of(2026, 1, 1, 10, 0);
 
@@ -75,6 +75,7 @@ class CalculadoraDeValorTest {
         assertEquals(new BigDecimal("20.00"), r.costCharging());
         assertEquals(new BigDecimal("25.00"), r.total());
     }
+
     @Test
     void eletricoEmVagaComumNaoCobraCarregamento() {
         var r = calcular(61, Type.ELETRICO, Type.CONVENCIONAL, null);
