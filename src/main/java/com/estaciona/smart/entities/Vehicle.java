@@ -28,7 +28,7 @@ public class Vehicle {
         return plate == null ? null : plate.strip().toUpperCase();
     }
     public Vehicle(VehicleCreateRequest datas) {
-        this.licensePlate = datas.licensePlate();
+        this.licensePlate = normalizePlate(datas.licensePlate());
         this.type = datas.type();
         this.make = datas.make();
         this.model = datas.model();

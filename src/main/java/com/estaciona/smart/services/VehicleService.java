@@ -51,10 +51,6 @@ public class VehicleService {
     @Transactional
     public VehicleResponse update(Long id, VehicleUpdateRequest request) {
         Vehicle vehicle = getOrThrow(id);
-        String normalizedPlate = vehicle.normalizePlate(request.licensePlate());
-        if (!vehicle.getLicensePlate().equals(normalizedPlate) && repository.existsByLicensePlateIgnoreCase(normalizedPlate)) {
-            throw new ConflictException("Já existe um veículo cadastrado com esta placa")
-        }
         vehicle.updateInfos(request);
         return new VehicleResponse(vehicle);
     }
