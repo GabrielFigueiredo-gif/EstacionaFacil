@@ -30,7 +30,7 @@ public class Vacancy {
         this.status = StatusVacancy.LIVRE;
     }
     public void updateInfos(VacancyUpdateRequest datas){
-        if (!this.getActive()) throw new IllegalArgumentException("Vaga deativada não pode ser alterada");
+        if (!this.getActive()) throw new IllegalArgumentException("Vaga desativada não pode ser alterada");
         if (this.status == StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga ocupada não pode ser alterada");
         if (datas.name() != null) this.name = normalizeName(datas.name());
         if (datas.type() != null) this.type = datas.type();
@@ -38,10 +38,10 @@ public class Vacancy {
     }
     public void deactivate(){
         if (this.status == StatusVacancy.OCUPADO){
-            throw new IllegalArgumentException("Vaga ocupada não pode ser deativado");
+            throw new IllegalArgumentException("Vaga ocupada não pode ser desativada");
         }
         if (!this.getActive()){
-            throw new IllegalArgumentException("Vaga deativado");
+            throw new IllegalArgumentException("Vaga já está desativada");
         }
         this.active = false;
     }
@@ -54,7 +54,7 @@ public class Vacancy {
     }
     public void obstruct() {
         if (!this.active)
-            throw new IllegalArgumentException("Vaga inativa não pode ser obstruída");
+            throw new IllegalArgumentException("Vaga desativada não pode ser obstruída");
         if (this.status == StatusVacancy.OCUPADO)
             throw new IllegalArgumentException("Vaga ocupada não pode ser obstruída");
         if (this.status == StatusVacancy.OBSTRUIDO)
@@ -64,13 +64,13 @@ public class Vacancy {
 
     public void unobstruct() {
         if (!this.active)
-            throw new IllegalArgumentException("Vaga inativa não pode ser alterada");
+            throw new IllegalArgumentException("Vaga desativada não pode ser alterada");
         if (this.status != StatusVacancy.OBSTRUIDO)
             throw new IllegalArgumentException("Vaga não está obstruída");
         this.status = StatusVacancy.LIVRE;
     }
     public void occupy() {
-        if (!this.active) throw new IllegalArgumentException("Vaga inativa não pode ser ocupada");
+        if (!this.active) throw new IllegalArgumentException("Vaga desativada não pode ser ocupada");
         if (this.status != StatusVacancy.LIVRE) throw new IllegalArgumentException("Vaga não está livre");
         this.status = StatusVacancy.OCUPADO;
     }
@@ -80,6 +80,6 @@ public class Vacancy {
         this.status = StatusVacancy.LIVRE;
     }
     public static String normalizeName(String name){
-        return name == null ? null : name.trim().toLowerCase();
+        return name == null ? null : name.trim().toUpperCase();
     }
 }

@@ -1,0 +1,270 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1709426242780
+  modified: 1709426242780
+  description: ""
+collection:
+  - name: Estaciona Fácil
+    meta:
+      id: fld_577bfa526a664e438d10e389ea72cdcb
+      created: 1796007001178
+      modified: 1796007005349
+      sortKey: -1796004001789
+      description: ""
+    children:
+      - name: Vagas
+        meta:
+          id: fld_ff8ec940ea5d4114998c7c4d9fdde4c8
+          created: 1796004001689
+          modified: 1796007007217
+          sortKey: -1796007007179
+          description: ""
+        children:
+          - url: "{{ _.base_url }}/vagas?status=LIVRE"
+            name: Listar Vagas livres
+            meta:
+              id: req_998806e1943043f1953a4d2f1d08e40d
+              created: 1795942839405
+              modified: 1796004560133
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005685
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas"
+            name: Criar vaga
+            meta:
+              id: req_b610084a75154e2db53c6b95a8b3102f
+              created: 1795942927185
+              modified: 1796004281110
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005185
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"name":"A-03",
+                	"type":"CONVENCIONAL"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas?status=OCUPADO"
+            name: Listar Vagas ocupadas
+            meta:
+              id: req_a9c96c36e45b452dae6f2f7ae281f0f1
+              created: 1795998710359
+              modified: 1796004572128
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005485
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas?status=OBSTRUIDO"
+            name: Listar Vagas obstruidas
+            meta:
+              id: req_4504bfccbb884148b2a29b5c47f499e5
+              created: 1796003880070
+              modified: 1796004566513
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005585
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas?ativo=false"
+            name: Listar Vagas inativas
+            meta:
+              id: req_4b0e906aeb824099b0f4bd30ec67c467
+              created: 1796003938156
+              modified: 1796004069780
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005385
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas"
+            name: Listar Vagas
+            meta:
+              id: req_9a43fb4b33214d8c9c9c802e7ba7d49f
+              created: 1796004022348
+              modified: 1796004062526
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005235
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas/3"
+            name: Listar Vaga expecifica
+            meta:
+              id: req_1bc44ae0e7f74012868e275f7cde4dc2
+              created: 1796004148401
+              modified: 1796005806572
+              isPrivate: false
+              description: ""
+              sortKey: -1796004005335
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas/2"
+            name: desativar vaga
+            meta:
+              id: req_73f1295ce3734662a94652353358db75
+              created: 1796004584734
+              modified: 1796005344859
+              isPrivate: false
+              description: ""
+              sortKey: -1796004584734
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas/3/obstruir"
+            name: obstruir vaga
+            meta:
+              id: req_755d6d79a72f4fadb7ce57c3558f2b1b
+              created: 1796004759564
+              modified: 1796005923288
+              isPrivate: false
+              description: ""
+              sortKey: -1796004295209.5
+            method: PATCH
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas/2"
+            name: Reativar vaga
+            meta:
+              id: req_76364500dae0420ab42d4a7de4ab4efa
+              created: 1796004825247
+              modified: 1796004898391
+              isPrivate: false
+              description: ""
+              sortKey: -1796004150447.25
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"name":"B-02",
+                	"type":"MOTO"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas/2/reativar"
+            name: Reativar vaga
+            meta:
+              id: req_7f02250b26cb4a1c9fbae88a861108a0
+              created: 1796005323640
+              modified: 1796005935981
+              isPrivate: false
+              description: ""
+              sortKey: -1796004222828.375
+            method: PATCH
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/vagas/3/desobstruir"
+            name: desobstruir vaga
+            meta:
+              id: req_f20877c264254345a072750bf5bf6a0f
+              created: 1796005327240
+              modified: 1796005928939
+              isPrivate: false
+              description: ""
+              sortKey: -1796004259018.9375
+            method: PATCH
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1709427204932
+    modified: 1795218407471
+    isPrivate: false
+  data:
+    base_url: http://localhost:8080

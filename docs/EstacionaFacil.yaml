@@ -1,0 +1,1024 @@
+type: collection.insomnia.rest/5.0
+schema_version: '5.1'
+name: Estaciona Fácil
+meta:
+  id: wrk_estacionafacil
+  created: 1796108000000
+  modified: 1796108000000
+  description: ''
+collection:
+- name: Estaciona Fácil
+  meta:
+    id: fld_7339f806bdd1e5082151d5394dabfb9d
+    created: 1796108000000
+    modified: 1796108000000
+    sortKey: -1796099959000
+    description: |
+      Coleção de testes manuais do EstacionaFácil.
+      Variável base_url no ambiente (padrão http://localhost:8080).
+      Cada requisição traz o resultado esperado na aba Docs (descrição).
+      Execute as pastas na ordem: Vagas, Veículos, Permanências, e cada pasta de cima para baixo.
+  children:
+  - name: Vagas
+    meta:
+      id: fld_f1ddef1bf5abbc4877fac04cff7d3ef6
+      created: 1796108000000
+      modified: 1796108000000
+      sortKey: -1796099958000
+      description: |
+        Pré-requisito: banco recém-criado (DROP DATABASE vagas; CREATE DATABASE vagas; o Flyway recria as tabelas ao subir a aplicação),
+        porque as URLs usam ids fixos (1 a 4). Os nomes das vagas são normalizados pelo backend.
+    children:
+    - url: '{{ _.base_url }}/vagas'
+      name: 01 - Criar vaga convencional
+      meta:
+        id: req_9abeed6b95bb53afaa2fc7b988820dcf
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. Header Location: /vagas/1
+          Corpo: {"id":1,"name":"a-01","type":"CONVENCIONAL","status":"LIVRE","active":true}
+          O nome é normalizado (hoje: sem espaços nas pontas e em minúsculas).
+        sortKey: -1796099999000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "name": "A-01",
+            "type": "CONVENCIONAL"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas'
+      name: 02 - Criar vaga de moto
+      meta:
+        id: req_36024724314ae34ab2876a42223e5fda
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. id 2, name "m-01", type MOTO, status LIVRE, active true.
+        sortKey: -1796099998000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "name": "M-01",
+            "type": "MOTO"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas'
+      name: 03 - Criar vaga elétrica
+      meta:
+        id: req_50eae3c9adb58ae5ddc57af601f7936b
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. id 3, name "e-01", type ELETRICO (vaga com carregador), status LIVRE, active true.
+        sortKey: -1796099997000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "name": "E-01",
+            "type": "ELETRICO"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas'
+      name: 04 - Criar vaga de teste (X-01)
+      meta:
+        id: req_5f198b30224d42ce1a96f176b93d3831
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. id 4, name "x-01", type CONVENCIONAL.
+          Esta vaga serve para testar atualizar, obstruir e desativar sem atrapalhar as outras.
+        sortKey: -1796099996000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "name": "X-01",
+            "type": "CONVENCIONAL"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas'
+      name: 05 - Listar vagas ativas
+      meta:
+        id: req_f2815223085e330d7ee7de2cf33f029f
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. content com 4 vagas, ordenadas por nome: a-01, e-01, m-01, x-01.
+          page: {"size":10,"number":0,"totalElements":4,"totalPages":1}
+          Sem parâmetros lista só as ativas.
+        sortKey: -1796099995000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas?status=LIVRE'
+      name: 06 - Listar vagas livres
+      meta:
+        id: req_14ef2726a1835a5c94b70b342b537ca5
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 4 vagas, todas com status LIVRE.
+        sortKey: -1796099994000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas?status=OCUPADO'
+      name: 07 - Listar vagas ocupadas
+      meta:
+        id: req_d35161678d303074e51bc11bab541e27
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. content vazio ([]) e page.totalElements 0.
+          Lista vazia não é erro: o front é quem mostra "Não há vagas ocupadas".
+        sortKey: -1796099993000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas/1'
+      name: 08 - Buscar vaga específica
+      meta:
+        id: req_b53d6255e48aa54af7ea5e6ac6b48157
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. {"id":1,"name":"a-01","type":"CONVENCIONAL","status":"LIVRE","active":true}
+        sortKey: -1796099992000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas/4'
+      name: 09 - Atualizar vaga (renomear X-01 para X-02)
+      meta:
+        id: req_5636b17df4d509b780f869f4b419d128
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. id 4, name "x-02", type CONVENCIONAL, status LIVRE.
+          PUT de vaga substitui os dois campos: name e type são obrigatórios.
+        sortKey: -1796099991000
+      method: PUT
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "name": "X-02",
+            "type": "CONVENCIONAL"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas/4/obstruir'
+      name: 10 - Obstruir vaga
+      meta:
+        id: req_344134b8c9c673f637e997062fc2ffab
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 204 No Content (sem corpo).
+        sortKey: -1796099990000
+      method: PATCH
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas?status=OBSTRUIDO'
+      name: 11 - Listar vagas obstruídas
+      meta:
+        id: req_493bee02fc2eb29a03d7e73f6ee9dbe8
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 1 vaga: x-02 com status OBSTRUIDO.
+        sortKey: -1796099989000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas/4/desobstruir'
+      name: 12 - Desobstruir vaga
+      meta:
+        id: req_fc18d721e7980c6a97268f8394e9a62d
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 204 No Content. A vaga x-02 volta para LIVRE.
+        sortKey: -1796099988000
+      method: PATCH
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas/4'
+      name: 13 - Desativar vaga
+      meta:
+        id: req_dc704a5730b3fb92d2c37d6443e3fd81
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 204 No Content. Exclusão lógica: a vaga continua no banco com active=false.
+        sortKey: -1796099987000
+      method: DELETE
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas?ativo=false'
+      name: 14 - Listar vagas inativas
+      meta:
+        id: req_40379d6306920db7107291e66347fc46
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 1 vaga: x-02 com active=false e status LIVRE.
+          Sem este filtro, a vaga desativada não aparece na listagem.
+        sortKey: -1796099986000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas/4/reativar'
+      name: 15 - Reativar vaga
+      meta:
+        id: req_d4d1c2f7f7484e25f1b84fe7553147d9
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 204 No Content. A vaga x-02 volta a aparecer em GET /vagas e pode receber veículos.
+        sortKey: -1796099985000
+      method: PATCH
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+  - name: Veículos
+    meta:
+      id: fld_6275904c4f30bb2f3a61dde15165a0b5
+      created: 1796108000000
+      modified: 1796108000000
+      sortKey: -1796099957000
+      description: |
+        Executar depois da pasta Vagas, com o mesmo banco. Os ids esperados (1, 2, 3) valem para um banco limpo.
+    children:
+    - url: '{{ _.base_url }}/veiculos'
+      name: 01 - Cadastrar veículo convencional
+      meta:
+        id: req_d6b4937d23c5ba26ac7aaaa3224291af
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. Location: /veiculos/1
+          Corpo: {"id":1,"licensePlate":"ABC1234","make":"Fiat","model":"Uno","type":"CONVENCIONAL"}
+          A placa é normalizada (maiúsculas, sem espaços). Aceita ABC1234 e ABC1D23.
+        sortKey: -1796099984000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "ABC1234",
+            "make": "Fiat",
+            "model": "Uno",
+            "type": "CONVENCIONAL"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos'
+      name: 02 - Cadastrar moto
+      meta:
+        id: req_7782d9547ecf5d20afb020b2c296a34b
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. id 2, licensePlate "MOT1234", type MOTO.
+        sortKey: -1796099983000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "MOT1234",
+            "make": "Honda",
+            "model": "CG 160",
+            "type": "MOTO"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos'
+      name: 03 - Cadastrar veículo elétrico (placa Mercosul)
+      meta:
+        id: req_a4ee93580a9970b0a2ea2b1a1360812e
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. id 3, licensePlate "ELE1A23", type ELETRICO.
+        sortKey: -1796099982000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "ELE1A23",
+            "make": "BYD",
+            "model": "Dolphin",
+            "type": "ELETRICO"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos'
+      name: 04 - Listar veículos
+      meta:
+        id: req_c459277fd6b74ea4eebafa4572ec575e
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 3 veículos ordenados por placa: ABC1234, ELE1A23, MOT1234.
+          page.totalElements = 3.
+        sortKey: -1796099981000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos/1'
+      name: 05 - Buscar veículo por id
+      meta:
+        id: req_c366c9249c91e9ab8c0798069d108517
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. {"id":1,"licensePlate":"ABC1234","make":"Fiat","model":"Uno","type":"CONVENCIONAL"}
+        sortKey: -1796099980000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos/placa/abc1234'
+      name: 06 - Buscar veículo por placa
+      meta:
+        id: req_f7a0f71808e11a77c0c7ac8a74fd920e
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. O mesmo veículo do id 1 (a busca ignora maiúsculas e espaços nas pontas).
+        sortKey: -1796099979000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos/1'
+      name: 07 - Atualizar só o modelo (PUT parcial)
+      meta:
+        id: req_3acd5a81d7f9f0b3067118740eb8f2e6
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. model passa para "Palio"; make "Fiat", type e placa continuam iguais.
+          Só o que vier no JSON é alterado. A placa não pode ser alterada.
+        sortKey: -1796099978000
+      method: PUT
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "model": "Palio"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+  - name: Permanências
+    meta:
+      id: fld_15353dae89afddcfa91b46d501918e03
+      created: 1796108000000
+      modified: 1796108000000
+      sortKey: -1796099956000
+      description: |
+        Executar depois de Vagas e Veículos, sem reiniciar o banco.
+        Os valores de saída dependem do tempo entre entrada e saída e das tarifas em application.properties
+        (parking.hourly-rate.*, parking.tolerance, parking.free-hours, parking.price-per-kwh).
+    children:
+    - url: '{{ _.base_url }}/permanencias/entrada'
+      name: 01 - Entrada de veículo já cadastrado (só a placa)
+      meta:
+        id: req_b899c3fe5278a8e67443fa4725d311d5
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. Location: /permanencias/1
+          ticket 1, licensePlate "ABC1234", model "Palio", vacancyName "a-01", vacancyType CONVENCIONAL,
+          status ATIVA, dateStart preenchida, dateEnd null, custos null, observation null.
+          A vaga a-01 passa para OCUPADO.
+        sortKey: -1796099977000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "ABC1234"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/entrada'
+      name: 02 - Entrada de veículo novo (com marca, modelo e tipo)
+      meta:
+        id: req_2e5527df660a2907cbbf6842fe717bf4
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. ticket 2, licensePlate "NEW1234", model "Gol", vacancyName "x-02" (a-01 já está ocupada),
+          status ATIVA, observation "Entrada com avaria no para-choque".
+          O veículo é cadastrado automaticamente nesta entrada.
+        sortKey: -1796099976000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "NEW1234",
+            "make": "VW",
+            "model": "Gol",
+            "type": "CONVENCIONAL",
+            "observation": "Entrada com avaria no para-choque"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/veiculos/placa/NEW1234'
+      name: 03 - Confirmar veículo criado na entrada
+      meta:
+        id: req_7f672b08fec5ef8ecafa77b148b522a5
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. {"id":4,"licensePlate":"NEW1234","make":"VW","model":"Gol","type":"CONVENCIONAL"}
+        sortKey: -1796099975000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/entrada'
+      name: 04 - Entrada de veículo elétrico (vaga com carregador)
+      meta:
+        id: req_bb81b3517ae71b191da5706285b0082c
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. ticket 3, vacancyName "e-01", vacancyType ELETRICO, status ATIVA.
+          Veículo elétrico tenta primeiro a vaga elétrica; se não houver, usa uma convencional.
+        sortKey: -1796099974000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "ELE1A23"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/entrada'
+      name: 05 - Entrada de moto
+      meta:
+        id: req_a4539b0e15a31e0413c4a878a56f7175
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. ticket 4, vacancyName "m-01", vacancyType MOTO, status ATIVA.
+        sortKey: -1796099973000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "MOT1234"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias'
+      name: 06 - Listar permanências ativas (padrão)
+      meta:
+        id: req_cdb6e85e094207828b9c280706d0c1df
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 4 permanências ATIVA, da mais recente para a mais antiga: tickets 4, 3, 2, 1.
+          Sem filtro, lista só as ativas.
+        sortKey: -1796099972000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias?placa=abc1234'
+      name: 07 - Listar por placa
+      meta:
+        id: req_7a5fdab8604067dbe19e015a2d465c03
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. Histórico da placa (todos os status). Agora: 1 item, ticket 1.
+        sortKey: -1796099971000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias?placa=ABC1234&status=ATIVA'
+      name: 08 - Listar por placa e status
+      meta:
+        id: req_d176cced6220d62ab364fe53d47e87d6
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 1 item, ticket 1, status ATIVA.
+        sortKey: -1796099970000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/1'
+      name: 09 - Buscar permanência por id
+      meta:
+        id: req_cb3a1f339adb34cefbe5c24a929f0888
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. ticket 1, status ATIVA, vacancyName "a-01".
+        sortKey: -1796099969000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/1'
+      name: 10 - Editar observação
+      meta:
+        id: req_705d528a53160088c86e81c598871d74
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. observation passa a "Cliente informou arranhão na lateral" (substitui, não acrescenta).
+          Só a observação pode ser editada; permanência CANCELADA não aceita edição.
+        sortKey: -1796099968000
+      method: PUT
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "observation": "Cliente informou arranhão na lateral"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas?status=OCUPADO'
+      name: 11 - Conferir vagas ocupadas
+      meta:
+        id: req_3fdc1f301ba370e44fcfcd7ea1c490b8
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 4 vagas: a-01, e-01, m-01, x-02. page.totalElements = 4.
+        sortKey: -1796099967000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/ABC1234/saida'
+      name: 12 - Saída de veículo convencional
+      meta:
+        id: req_9b835477f87b21390f6d1f5542db5a36
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. ticket 1, vacancyName "a-01", kwhConsumed null, costCharging "0.00",
+          observation "Saída sem pendências".
+          Valor depende do tempo entre a entrada e a saída (hora convencional = 15.00, tolerância 5 min):
+            até 5 min      -> chargedHours 0, costParking 0.00, amountPaid 0.00
+            de 6 a 60 min  -> chargedHours 1, costParking 15.00, amountPaid 15.00
+            de 61 a 120    -> chargedHours 2, costParking 30.00, amountPaid 30.00
+          A vaga a-01 volta para LIVRE.
+        sortKey: -1796099966000
+      method: PATCH
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "observation": "Saída sem pendências"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/ELE1A23/saida'
+      name: 13 - Saída de veículo elétrico (informando kWh)
+      meta:
+        id: req_4412c8638cf2e55df41980909954a91d
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. ticket 3, vacancyName "e-01", kwhConsumed 10.50,
+          costCharging "7.35" (10.5 kWh x 0.70), observation "Carga completa".
+          A primeira hora de estacionamento é grátis na vaga elétrica:
+            até 60 min     -> costParking 0.00, amountPaid 7.35
+            de 61 a 120    -> chargedHours 1, costParking 15.00, amountPaid 22.35
+          A vaga e-01 volta para LIVRE.
+        sortKey: -1796099965000
+      method: PATCH
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "kwhConsumed": 10.5,
+            "observation": "Carga completa"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/4'
+      name: 14 - Cancelar permanência (moto)
+      meta:
+        id: req_4b2668f9ab90e37fd28c4a222387fcdd
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 204 No Content. A permanência 4 fica CANCELADA e a vaga m-01 volta para LIVRE.
+        sortKey: -1796099964000
+      method: DELETE
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias?status=FINALIZADA'
+      name: 15 - Listar permanências finalizadas
+      meta:
+        id: req_2c71273b44222978aace74e0f77813a6
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 2 itens: tickets 3 e 1 (do mais recente para o mais antigo), com dateEnd e amountPaid preenchidos.
+        sortKey: -1796099963000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias?status=CANCELADA'
+      name: 16 - Listar permanências canceladas
+      meta:
+        id: req_4d8ce2a034948a59aba594b4ea1f28c8
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 1 item: ticket 4, status CANCELADA.
+        sortKey: -1796099962000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/permanencias/entrada'
+      name: 17 - Nova entrada do mesmo veículo após a saída
+      meta:
+        id: req_d3338db724d5a58830671ec91926a2a9
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 201 Created. ticket 5, licensePlate "ABC1234", vacancyName "a-01" (liberada na saída).
+          Um veículo pode ter várias permanências ao longo do tempo, mas só uma ativa por vez.
+        sortKey: -1796099961000
+      method: POST
+      body:
+        mimeType: application/json
+        text: |-
+          {
+            "licensePlate": "ABC1234"
+          }
+      headers:
+      - name: Content-Type
+        value: application/json
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+    - url: '{{ _.base_url }}/vagas?status=LIVRE'
+      name: 18 - Conferir vagas livres no final
+      meta:
+        id: req_195f10dbf96a8da5728bd8e677baaaf5
+        created: 1796108000000
+        modified: 1796108000000
+        isPrivate: false
+        description: |
+          ESPERADO: 200 OK. 2 vagas livres: e-01 e m-01. page.totalElements = 2.
+        sortKey: -1796099960000
+      method: GET
+      settings:
+        renderRequestBody: true
+        encodeUrl: true
+        followRedirects: global
+        cookies:
+          send: true
+          store: true
+        rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_estacionafacil_base
+    created: 1796108000000
+    modified: 1796108000000
+    isPrivate: false
+  data:
+    base_url: http://localhost:8080
