@@ -38,7 +38,7 @@ public class VehicleService {
 
     @Transactional(readOnly = true)
     public VehicleResponse findByLicensePlate(String licensePlate) {
-        String normalizedPlate = licensePlate.trim().toUpperCase();
+        String normalizedPlate = licensePlate;
         Vehicle vehicle = repository.findByLicensePlateIgnoreCase(normalizedPlate)
                 .orElseThrow(() -> new EntityNotFoundException("Veículo não encontrado para a placa informada"));
         return new VehicleResponse(vehicle);
