@@ -34,6 +34,9 @@ public class Vehicle {
         this.model = datas.model();
     }
     public void updateInfos(VehicleUpdateRequest datas){
+        if (datas.make() == null && datas.model() == null && datas.type() == null) {
+            throw new IllegalArgumentException("Informe ao menos um campo para atualizar");
+        }
         if (datas.type() != null) this.type = datas.type();
         if (datas.make() != null) this.make = datas.make();
         if (datas.model() != null) this.model = datas.model();

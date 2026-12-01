@@ -3,8 +3,10 @@ package com.estaciona.smart.services;
 import com.estaciona.smart.dto.VehicleCreateRequest;
 import com.estaciona.smart.dto.VehicleResponse;
 import com.estaciona.smart.dto.VehicleUpdateRequest;
+import com.estaciona.smart.entities.StatusStay;
 import com.estaciona.smart.entities.Vehicle;
 import com.estaciona.smart.infra.ConflictException;
+import com.estaciona.smart.repository.StayRepository;
 import com.estaciona.smart.repository.VehicleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class VehicleService {
 
+    private final StayRepository stayRepository;
     private final VehicleRepository repository;
 
     @Transactional
@@ -51,6 +54,9 @@ public class VehicleService {
     @Transactional
     public VehicleResponse update(Long id, VehicleUpdateRequest request) {
         Vehicle vehicle = getOrThrow(id);
+        if (request.type() != null && request.type() != vehicle.getType() && stayRepository.existsByVehicleIdAndStatus(id, StatusStay.ATIVA)){
+            throw new ConflictException("Não é possível alterar o tipo de um veículo com permanência ativa");
+        }
         vehicle.updateInfos(request);
         return new VehicleResponse(vehicle);
     }
