@@ -13,7 +13,7 @@ import java.util.Objects;
 
 @Component
 public class CalculadoraDeValor {
-    private final Long toleranceMinutes;
+    private final long toleranceMinutes;
     private final Map<Type, BigDecimal> pricePerHour;
     private final long freeHoursElectric;
     private final BigDecimal pricePerKwh;

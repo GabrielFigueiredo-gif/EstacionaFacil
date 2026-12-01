@@ -18,13 +18,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 public class VehicleService {
-    private final Vehicle vehicle;
     private final StayRepository stayRepository;
     private final VehicleRepository repository;
 
     @Transactional
     public VehicleResponse create(VehicleCreateRequest request) {
-        String normalizedPlate = vehicle.normalizePlate(request.licensePlate());
+        String normalizedPlate = Vehicle.normalizePlate(request.licensePlate());
         if (repository.existsByLicensePlateIgnoreCase(normalizedPlate)) {
             throw new ConflictException("Já existe um veículo cadastrado com esta placa");
         }

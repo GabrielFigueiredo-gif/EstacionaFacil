@@ -17,7 +17,6 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 public class StayService {
-    private final Vehicle vehicle;
     private final VacancyService vacancyService;
     private final StayRepository stayRepository;
     private final VehicleRepository vehicleRepository;
@@ -25,7 +24,7 @@ public class StayService {
 
     @Transactional
     public StayResponse enter(StayEntryRequest request) {
-        String plate = vehicle.normalizePlate(request.licensePlate());
+        String plate = Vehicle.normalizePlate(request.licensePlate());
 
         if (stayRepository.existsByVehicleLicensePlateIgnoreCaseAndStatus(plate, StatusStay.ATIVA)) {
             throw new ConflictException("Este veículo já possui uma permanência ativa");
@@ -45,7 +44,7 @@ public class StayService {
         StayExitRequest data = (request != null) ? request : new StayExitRequest(null, null);
 
         Stay stay = stayRepository
-                .findByVehicleLicensePlateIgnoreCaseAndStatus(vehicle.normalizePlate(licensePlate), StatusStay.ATIVA)
+                .findByVehicleLicensePlateIgnoreCaseAndStatus(Vehicle.normalizePlate(licensePlate), StatusStay.ATIVA)
                 .orElseThrow(() -> new EntityNotFoundException("Nenhuma permanência ativa para esta placa"));
 
         Vacancy vacancy = stay.getVacancy();
@@ -84,7 +83,7 @@ public class StayService {
 
     @Transactional(readOnly = true)
     public Page<StayResponse> list(StatusStay status, String licensePlate, Pageable pageable) {
-        String plate = (licensePlate == null || licensePlate.isBlank()) ? null : vehicle.normalizePlate(licensePlate);
+        String plate = (licensePlate == null || licensePlate.isBlank()) ? null : Vehicle.normalizePlate(licensePlate);
 
         Page<Stay> page;
         if (plate != null && status != null) {
