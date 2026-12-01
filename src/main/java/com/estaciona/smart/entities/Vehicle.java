@@ -24,7 +24,9 @@ public class Vehicle {
     private String make; // marca
     private String model; // modelo
 
-
+    public static String normalizePlate(String plate) {
+        return plate == null ? null : plate.strip().toUpperCase();
+    }
     public Vehicle(VehicleCreateRequest datas) {
         this.licensePlate = datas.licensePlate();
         this.type = datas.type();

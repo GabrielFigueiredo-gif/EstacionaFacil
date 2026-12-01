@@ -14,6 +14,7 @@ public record StayEntryRequest(
         // só usados se o veículo ainda não estiver cadastrado
         @Size(max = 20, message = "A marca deve ter no máximo 20 caracteres")
         String make,
+
         @Size(max = 30, message = "O modelo deve ter no máximo 30 caracteres")
         String model,
         Type type,

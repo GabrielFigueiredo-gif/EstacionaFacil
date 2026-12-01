@@ -28,7 +28,7 @@ public interface VacancyRepository extends JpaRepository<Vacancy, Long> {
     @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "-2"))
     Optional<Vacancy> findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy status, Type type);
 
-    // VacancyRepository
+    // Lock: operações que mudam a vaga esperam a entrada terminar.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select v from Vacancy v where v.id = :id")
     Optional<Vacancy> findByIdForUpdate(@Param("id") Long id);

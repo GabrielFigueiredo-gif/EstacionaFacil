@@ -43,7 +43,7 @@ public class VacancyService {
     }
     @Transactional
     public VacancyResponse update(Long id, VacancyUpdateRequest request) {
-        Vacancy vacancy = getOrThrow(id);
+        Vacancy vacancy = getOrThrowForUpdate(id);
         if(!vacancy.getName().equals(request.name()) && repository.existsByName(request.name())){
             throw new ConflictException("Já existe uma vaga com este nome");
         }

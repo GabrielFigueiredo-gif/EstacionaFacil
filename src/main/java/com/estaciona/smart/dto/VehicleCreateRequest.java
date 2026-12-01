@@ -17,9 +17,11 @@ public record VehicleCreateRequest(
         String licensePlate,
 
         @NotBlank(message = "A marca é obrigatória")
+        @Size(max = 20, message = "A marca deve ter no máximo 20 caracteres")
         String make,
 
         @NotBlank(message = "O modelo é obrigatório")
+        @Size(max = 30, message = "O modelo deve ter no máximo 30 caracteres")
         String model,
 
         @NotNull(message = "O tipo do veículo (MOTO, CONVENCIONAL ou ELETRICO) é obrigatório")

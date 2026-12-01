@@ -4,7 +4,6 @@ import com.estaciona.smart.dto.*;
 import com.estaciona.smart.entities.*;
 import com.estaciona.smart.infra.ConflictException;
 import com.estaciona.smart.repository.StayRepository;
-import com.estaciona.smart.repository.VacancyRepository;
 import com.estaciona.smart.repository.VehicleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -22,7 +20,6 @@ public class StayService {
     private final VacancyService vacancyService;
     private final StayRepository stayRepository;
     private final VehicleRepository vehicleRepository;
-    private final VacancyRepository vacancyRepository;
     private final CalculadoraDeValor calculadora;
 
     @Transactional
