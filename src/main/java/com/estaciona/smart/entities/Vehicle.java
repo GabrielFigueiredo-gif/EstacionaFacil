@@ -9,7 +9,6 @@ import lombok.*;
 @Table(name = "vehicle")
 @Entity(name = "Vehicle")
 @Getter
-@Setter
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class Vehicle {

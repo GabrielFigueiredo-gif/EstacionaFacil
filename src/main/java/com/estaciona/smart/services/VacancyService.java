@@ -24,7 +24,8 @@ public class VacancyService {
 
     @Transactional
     public VacancyResponse create(VacancyCreateRequest request) {
-        if (repository.existsByName(request.name())){
+        String name = Vacancy.normalizeName(request.name());
+        if (repository.existsByName(name)){
             throw new ConflictException("Já existe uma vaga com este nome");
         }
         Vacancy vacancy = repository.save(new Vacancy(request));
@@ -44,7 +45,8 @@ public class VacancyService {
     @Transactional
     public VacancyResponse update(Long id, VacancyUpdateRequest request) {
         Vacancy vacancy = getOrThrowForUpdate(id);
-        if(!vacancy.getName().equals(request.name()) && repository.existsByName(request.name())){
+        String name = Vacancy.normalizeName(request.name());
+        if(!vacancy.getName().equals(name) && repository.existsByName(name)){
             throw new ConflictException("Já existe uma vaga com este nome");
         }
         vacancy.updateInfos(request);

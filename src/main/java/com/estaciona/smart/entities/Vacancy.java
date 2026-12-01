@@ -8,8 +8,6 @@ import lombok.*;
 @Table(name = "vacancy")
 @Entity(name = "Vacancy")
 @Getter
-@Setter
-@AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class Vacancy {
@@ -26,7 +24,7 @@ public class Vacancy {
     private StatusVacancy status; // LIVRE, OCUPADO ou OBSTRUIDO
 
     public Vacancy(VacancyCreateRequest datas) {
-        this.name = datas.name();
+        this.name = normalizeName(datas.name());
         this.active = true;
         this.type = datas.type();
         this.status = StatusVacancy.LIVRE;
@@ -34,7 +32,7 @@ public class Vacancy {
     public void updateInfos(VacancyUpdateRequest datas){
         if (!this.getActive()) throw new IllegalArgumentException("Vaga deativada não pode ser alterada");
         if (this.status == StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga ocupada não pode ser alterada");
-        if (datas.name() != null) this.name = datas.name();
+        if (datas.name() != null) this.name = normalizeName(datas.name());
         if (datas.type() != null) this.type = datas.type();
 
     }
@@ -80,5 +78,8 @@ public class Vacancy {
     public void release() {
         if (this.status != StatusVacancy.OCUPADO) throw new IllegalArgumentException("Vaga não está ocupada");
         this.status = StatusVacancy.LIVRE;
+    }
+    public static String normalizeName(String name){
+        return name == null ? null : name.trim().toLowerCase();
     }
 }
