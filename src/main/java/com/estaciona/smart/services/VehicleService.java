@@ -25,8 +25,9 @@ public class VehicleService {
         if (repository.existsByLicensePlateIgnoreCase(normalizedPlate)) {
             throw new ConflictException("Já existe um veículo cadastrado com esta placa");
         }
-        Vehicle vehicle = repository.save(new Vehicle(request));
-        return new VehicleResponse(vehicle);
+        Vehicle vehicle = new Vehicle(request);
+        vehicle.setLicensePlate(normalizedPlate);
+        return new VehicleResponse(repository.save(vehicle));
     }
 
     @Transactional(readOnly = true)
