@@ -1,11 +1,14 @@
 package com.estaciona.smart;
 
 import com.estaciona.smart.entities.Type;
+import com.estaciona.smart.infra.ParkingProperties;
 import com.estaciona.smart.services.CalculadoraDeValor;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -13,8 +16,16 @@ class CalculadoraDeValorTest {
 
     // tolerância 15 min, moto 3,00/h, carro 5,00/h, elétrico 5,00/h, 1 h grátis na elétrica, 2,00/kWh
     private final CalculadoraDeValor calculadora = new CalculadoraDeValor(
-            15, new BigDecimal("3.00"), new BigDecimal("5.00"), new BigDecimal("5.00"),
-            1, new BigDecimal("2.00"));
+            new ParkingProperties(
+                    Duration.ofMinutes(15),
+                    1,
+                    new BigDecimal("2.00"),
+                    Map.of(Type.MOTO, new BigDecimal("3.00"),
+                            Type.CONVENCIONAL, new BigDecimal("5.00"),
+                            Type.ELETRICO, new BigDecimal("5.00")
+                    )
+            )
+            );
 
     private final LocalDateTime inicio = LocalDateTime.of(2026, 1, 1, 10, 0);
 

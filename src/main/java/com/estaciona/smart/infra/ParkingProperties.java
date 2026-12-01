@@ -11,6 +11,6 @@ import java.util.Map;
 public record ParkingProperties(
         Duration tolerance,
         long freeHours,
-        BigDecimal priceperKwh,
+        BigDecimal pricePerKwh,
         Map<Type, BigDecimal> hourlyRate
 ) {}

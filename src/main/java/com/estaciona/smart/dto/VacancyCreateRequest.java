@@ -7,11 +7,10 @@ import jakarta.validation.constraints.Size;
 
 public record VacancyCreateRequest(
         @NotBlank(message = "O número da vaga é obrigatório")
-        @Size(max = 10)
+        @Size(max = 10, message = "O número da vaga deve ter no máximo 10 caracteres")
         String name,
 
         @NotNull(message = "O tipo da vaga é obrigatório")
-        @Size(max = 20)
         Type type
 ) {
 }

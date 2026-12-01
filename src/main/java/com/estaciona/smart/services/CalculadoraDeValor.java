@@ -24,7 +24,11 @@ public class CalculadoraDeValor {
         this.toleranceMinutes = tolerance.toMinutes();
         this.pricePerHour = Objects.requireNonNull(properties.hourlyRate(), "hourlyRate não pode ser nulo");
         this.freeHoursElectric = properties.freeHours();
-        this.pricePerKwh = Objects.requireNonNull(properties.priceperKwh(), "priceperKwh não pode ser nulo");
+        this.pricePerKwh = Objects.requireNonNull(properties.pricePerKwh(), "priceperKwh não pode ser nulo");
+        for (Type t : Type.values()) {
+            Objects.requireNonNull(properties.hourlyRate().get(t), "Tarifa não configurada para o tipo: " + t);
+        }
+
     }
 
     public record Result(

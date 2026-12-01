@@ -70,13 +70,12 @@ public class VacancyService {
         getOrThrow(id).unobstruct();
     }
     @Transactional
-    public Vacancy reservefor(Type vehicleType) {
+    public Vacancy reserveFor(Type vehicleType) {
         Optional<Vacancy> found = repository.findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy.LIVRE, vehicleType);
         if (found.isEmpty() && vehicleType == Type.ELETRICO) {
             found = repository.findFirstByActiveTrueAndStatusAndTypeOrderByNameAsc(StatusVacancy.LIVRE, Type.CONVENCIONAL);
         }
         Vacancy vacancy = found.orElseThrow(() -> new ConflictException("Não há vaga livre para este tipo de veículo"));
-        vacancy.occupy();
         return vacancy;
     }
 }
