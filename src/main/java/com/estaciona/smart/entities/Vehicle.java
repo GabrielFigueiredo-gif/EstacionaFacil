@@ -38,7 +38,7 @@ public class Vehicle {
             throw new IllegalArgumentException("Informe ao menos um campo para atualizar");
         }
         if (datas.type() != null) this.type = datas.type();
-        if (datas.make() != null) this.make = datas.make();
-        if (datas.model() != null) this.model = datas.model();
+        if (datas.make() != null) this.make = datas.make().strip();
+        if (datas.model() != null) this.model = datas.model().strip();
     }
 }

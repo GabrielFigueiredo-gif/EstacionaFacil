@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 @RestController
-@RequestMapping("veiculos")
+@RequestMapping("/veiculos")
 @RequiredArgsConstructor
 
 public class VehicleController {
@@ -27,7 +27,7 @@ public class VehicleController {
             UriComponentsBuilder uriBuilder
     ) {
         VehicleResponse response = service.create(request);
-        var uri = uriBuilder.path("veiculos/{id}").buildAndExpand(response.id()).toUri();
+        var uri = uriBuilder.path("/veiculos/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(uri).body(response);
     }
 

@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 public class StayService {
+    private final Vehicle vehicle;
     private final VacancyService vacancyService;
     private final StayRepository stayRepository;
     private final VehicleRepository vehicleRepository;
@@ -24,7 +25,7 @@ public class StayService {
 
     @Transactional
     public StayResponse enter(StayEntryRequest request) {
-        String plate = normalize(request.licensePlate());
+        String plate = vehicle.normalizePlate(request.licensePlate());
 
         if (stayRepository.existsByVehicleLicensePlateIgnoreCaseAndStatus(plate, StatusStay.ATIVA)) {
             throw new ConflictException("Este veículo já possui uma permanência ativa");
@@ -44,7 +45,7 @@ public class StayService {
         StayExitRequest data = (request != null) ? request : new StayExitRequest(null, null);
 
         Stay stay = stayRepository
-                .findByVehicleLicensePlateIgnoreCaseAndStatus(normalize(licensePlate), StatusStay.ATIVA)
+                .findByVehicleLicensePlateIgnoreCaseAndStatus(vehicle.normalizePlate(licensePlate), StatusStay.ATIVA)
                 .orElseThrow(() -> new EntityNotFoundException("Nenhuma permanência ativa para esta placa"));
 
         Vacancy vacancy = stay.getVacancy();
@@ -83,7 +84,7 @@ public class StayService {
 
     @Transactional(readOnly = true)
     public Page<StayResponse> list(StatusStay status, String licensePlate, Pageable pageable) {
-        String plate = (licensePlate == null || licensePlate.isBlank()) ? null : normalize(licensePlate);
+        String plate = (licensePlate == null || licensePlate.isBlank()) ? null : vehicle.normalizePlate(licensePlate);
 
         Page<Stay> page;
         if (plate != null && status != null) {
@@ -112,9 +113,5 @@ public class StayService {
     private Stay getOrThrow(Long id) {
         return stayRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Permanência não encontrada"));
-    }
-
-    private String normalize(String plate) {
-        return plate.trim().toUpperCase();
     }
 }
